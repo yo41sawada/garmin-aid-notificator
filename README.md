@@ -8,7 +8,7 @@ Garmin Connect IQ アプリ。ランニング中に補給タイミングを通�
 - 補給ポイントの通過済み・未通過をセグメントアーク（縁取り）で視覚的に表示
 - 補給ポイント通過時にトーン・バイブレーション・全画面アラートで通知
 - 補給ポイントの距離はソースコード内の `AID_STATIONS` に km リストで自由に指定
-- アクティビティ開始前は "AID Ready"、全ポイント通過後は "Keep going!" を表示
+- アクティビティ開始前は "AID Ready"、全ポイント通過後は "KEEP Going!!!" を表示
 - ブラック・ホワイト背景に対応（デバイス設定に追従）
 
 ## 留意事項
@@ -34,8 +34,10 @@ resources/
 ├── drawables/
 │   ├── icon_54x54_transparent.png    # ランチャーアイコン（54x54、透過PNG）
 │   ├── icon_200x200_transparent.png  # 初期表示アイコン（200x200、透過PNG）
-│   ├── AID_160x50_transparent_white.png  # AID テキスト画像・白文字（黒背景用）
-│   └── AID_160x50_transparent_black.png  # AID テキスト画像・黒文字（白背景用）
+│   ├── AID_160x50_transparent_white.png   # AID テキスト画像・白文字（黒背景用）
+│   ├── AID_160x50_transparent_black.png   # AID テキスト画像・黒文字（白背景用）
+│   ├── KEEP_192x60_transparent_white.png  # KEEP テキスト画像・白文字（黒背景用）
+│   └── KEEP_192x60_transparent_black.png  # KEEP テキスト画像・黒文字（白背景用）
 ├── store/
 │   └── store_icon.png      # Connect IQ ストア申請用アイコン（512x512）
 └── resources.xml           # 文字列・画像リソース
