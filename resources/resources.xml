@@ -5,4 +5,6 @@
     <bitmap id="ReadyIcon" filename="drawables/icon_200x200_transparent.png" />
     <bitmap id="AidTextWhite" filename="drawables/AID_160x50_transparent_white.png" />
     <bitmap id="AidTextBlack" filename="drawables/AID_160x50_transparent_black.png" />
+    <bitmap id="KeepTextWhite" filename="drawables/KEEP_192x60_transparent_white.png" />
+    <bitmap id="KeepTextBlack" filename="drawables/KEEP_192x60_transparent_black.png" />
 </resources>
