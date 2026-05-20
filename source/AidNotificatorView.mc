@@ -91,7 +91,6 @@ class AidNotificatorView extends WatchUi.DataField {
         _drawProgressArc(dc, textColor);
         dc.setColor(textColor, backgroundColor);
 
-        var text;
         if (!_isActive) {
             var cx = dc.getWidth() / 2;
             var cy = dc.getHeight() / 2;
@@ -103,7 +102,13 @@ class AidNotificatorView extends WatchUi.DataField {
             dc.drawText(cx, cy + 118, Graphics.FONT_TINY, "notificator", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else if (_nextAidIndex >= AID_STATIONS.size()) {
-            text = "Keep going!";
+            var cx = dc.getWidth() / 2;
+            var cy = dc.getHeight() / 2;
+            var keepTextRes = (backgroundColor == Graphics.COLOR_BLACK) ? Rez.Drawables.KeepTextWhite : Rez.Drawables.KeepTextBlack;
+            var keepText = Application.loadResource(keepTextRes) as Graphics.BitmapReference;
+            dc.drawBitmap(cx - 96, cy - 44, keepText);
+            dc.drawText(cx, cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            return;
         } else {
             var cx = dc.getWidth() / 2;
             var labelHeight = dc.getFontHeight(Graphics.FONT_TINY);
@@ -115,12 +120,5 @@ class AidNotificatorView extends WatchUi.DataField {
             dc.drawText(cx, startY + labelHeight + gap + numberHeight / 2, Graphics.FONT_NUMBER_HOT, _remainingKm.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         }
-        dc.drawText(
-            dc.getWidth() / 2,
-            dc.getHeight() / 2,
-            Graphics.FONT_LARGE,
-            text,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
-        );
     }
 }
