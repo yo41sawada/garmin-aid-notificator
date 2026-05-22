@@ -21,9 +21,21 @@ class AidNotificatorView extends WatchUi.DataField {
     private var _aidText as Graphics.BitmapReference? = null;
     private var _keepText as Graphics.BitmapReference? = null;
 
+    // 描画座標のキャッシュ
+    private var _cx as Number = 0;
+    private var _cy as Number = 0;
+    private var _arcRadius as Number = 0;
+
     public function initialize() {
         DataField.initialize();
         _remainingKm = AID_STATIONS[0];
+    }
+
+    public function onLayout(dc as Graphics.Dc) as Void {
+        _cx = dc.getWidth() / 2;
+        _cy = dc.getHeight() / 2;
+        var size = dc.getWidth() < dc.getHeight() ? dc.getWidth() : dc.getHeight();
+        _arcRadius = size / 2 - 15;
     }
 
     private function _loadResources(backgroundColor as Number) as Void {
@@ -89,10 +101,6 @@ class AidNotificatorView extends WatchUi.DataField {
         var n = AID_STATIONS.size();
         var gap = 4.0;
         var segArc = (360.0 - n * gap) / n;
-        var cx = dc.getWidth() / 2;
-        var cy = dc.getHeight() / 2;
-        var size = dc.getWidth() < dc.getHeight() ? dc.getWidth() : dc.getHeight();
-        var r = size / 2 - 15;
         var dimColor = (textColor == Graphics.COLOR_WHITE) ? Graphics.COLOR_DK_GRAY : Graphics.COLOR_LT_GRAY;
 
         dc.setPenWidth(20);
@@ -102,7 +110,7 @@ class AidNotificatorView extends WatchUi.DataField {
             var endDeg = startDeg - segArc;
             if (endDeg < 0.0) { endDeg += 360.0; }
             dc.setColor(i < _nextAidIndex ? dimColor : textColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, startDeg.toNumber(), endDeg.toNumber());
+            dc.drawArc(_cx, _cy, _arcRadius, Graphics.ARC_CLOCKWISE, startDeg.toNumber(), endDeg.toNumber());
         }
         dc.setPenWidth(1);
     }
@@ -117,27 +125,22 @@ class AidNotificatorView extends WatchUi.DataField {
         dc.setColor(textColor, backgroundColor);
 
         if (!_isActive) {
-            var cx = dc.getWidth() / 2;
-            var cy = dc.getHeight() / 2;
-            if (_aidText != null) { dc.drawBitmap(cx - 80, cy - 154, _aidText); }
-            if (_readyIcon != null) { dc.drawBitmap(cx - 100, cy - 100, _readyIcon); }
-            dc.drawText(cx, cy + 118, Graphics.FONT_TINY, "notificator", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            if (_aidText != null) { dc.drawBitmap(_cx - 80, _cy - 154, _aidText); }
+            if (_readyIcon != null) { dc.drawBitmap(_cx - 100, _cy - 100, _readyIcon); }
+            dc.drawText(_cx, _cy + 118, Graphics.FONT_TINY, "notificator", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else if (_nextAidIndex >= AID_STATIONS.size()) {
-            var cx = dc.getWidth() / 2;
-            var cy = dc.getHeight() / 2;
-            if (_keepText != null) { dc.drawBitmap(cx - 96, cy - 44, _keepText); }
-            dc.drawText(cx, cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            if (_keepText != null) { dc.drawBitmap(_cx - 96, _cy - 44, _keepText); }
+            dc.drawText(_cx, _cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else {
-            var cx = dc.getWidth() / 2;
             var labelHeight = dc.getFontHeight(Graphics.FONT_TINY);
             var numberHeight = dc.getFontHeight(Graphics.FONT_NUMBER_HOT);
             var gap = 4;
             var totalHeight = labelHeight + gap + numberHeight;
-            var startY = (dc.getHeight() - totalHeight) / 2;
-            dc.drawText(cx, startY + labelHeight / 2, Graphics.FONT_TINY, "NEXT is", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-            dc.drawText(cx, startY + labelHeight + gap + numberHeight / 2, Graphics.FONT_NUMBER_HOT, _remainingKm.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            var startY = (_cy * 2 - totalHeight) / 2;
+            dc.drawText(_cx, startY + labelHeight / 2, Graphics.FONT_TINY, "NEXT is", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.drawText(_cx, startY + labelHeight + gap + numberHeight / 2, Graphics.FONT_NUMBER_HOT, _remainingKm.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         }
     }
