@@ -91,9 +91,18 @@ git config core.hooksPath .githooks
 
 ## ビルド
 
+**本番ビルド**（`AID_STATIONS` = 5km 間隔）
+
 ```bash
 mkdir -p output
 monkeyc -f monkey.jungle -o output/aid-notificator.prg -d fr165 -y credentials/developer_key.der
+```
+
+**シミュレーター・実機検証用ビルド**（`AID_STATIONS` = 0.3 / 0.5 / 0.9 km）
+
+```bash
+mkdir -p output
+monkeyc -f monkey-debug.jungle -o output/aid-notificator.prg -d fr165 -y credentials/developer_key.der
 ```
 
 ## シミュレーターでのテスト
