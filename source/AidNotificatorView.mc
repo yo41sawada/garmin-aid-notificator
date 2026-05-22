@@ -15,9 +15,27 @@ class AidNotificatorView extends WatchUi.DataField {
     private var _remainingKm as Float = 0.0;
     private var _isActive as Boolean = false;
 
+    // 画像リソースのキャッシュ
+    private var _cachedBgColor as Number = -1;
+    private var _readyIcon as Graphics.BitmapReference? = null;
+    private var _aidText as Graphics.BitmapReference? = null;
+    private var _keepText as Graphics.BitmapReference? = null;
+
     public function initialize() {
         DataField.initialize();
         _remainingKm = AID_STATIONS[0];
+    }
+
+    private function _loadResources(backgroundColor as Number) as Void {
+        if (_cachedBgColor == backgroundColor) {
+            return;
+        }
+        _cachedBgColor = backgroundColor;
+        _readyIcon = Application.loadResource(Rez.Drawables.ReadyIcon) as Graphics.BitmapReference;
+        var aidTextRes = (backgroundColor == Graphics.COLOR_BLACK) ? Rez.Drawables.AidTextWhite : Rez.Drawables.AidTextBlack;
+        _aidText = Application.loadResource(aidTextRes) as Graphics.BitmapReference;
+        var keepTextRes = (backgroundColor == Graphics.COLOR_BLACK) ? Rez.Drawables.KeepTextWhite : Rez.Drawables.KeepTextBlack;
+        _keepText = Application.loadResource(keepTextRes) as Graphics.BitmapReference;
     }
 
     public function compute(info as Activity.Info) as Void {
@@ -92,6 +110,7 @@ class AidNotificatorView extends WatchUi.DataField {
     public function onUpdate(dc as Graphics.Dc) as Void {
         var backgroundColor = getBackgroundColor();
         var textColor = (backgroundColor == Graphics.COLOR_BLACK) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+        _loadResources(backgroundColor);
         dc.setColor(textColor, backgroundColor);
         dc.clear();
         _drawProgressArc(dc, textColor);
@@ -100,19 +119,14 @@ class AidNotificatorView extends WatchUi.DataField {
         if (!_isActive) {
             var cx = dc.getWidth() / 2;
             var cy = dc.getHeight() / 2;
-            var icon = Application.loadResource(Rez.Drawables.ReadyIcon) as Graphics.BitmapReference;
-            var aidTextRes = (backgroundColor == Graphics.COLOR_BLACK) ? Rez.Drawables.AidTextWhite : Rez.Drawables.AidTextBlack;
-            var aidText = Application.loadResource(aidTextRes) as Graphics.BitmapReference;
-            dc.drawBitmap(cx - 80, cy - 154, aidText);
-            dc.drawBitmap(cx - 100, cy - 100, icon);
+            if (_aidText != null) { dc.drawBitmap(cx - 80, cy - 154, _aidText); }
+            if (_readyIcon != null) { dc.drawBitmap(cx - 100, cy - 100, _readyIcon); }
             dc.drawText(cx, cy + 118, Graphics.FONT_TINY, "notificator", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else if (_nextAidIndex >= AID_STATIONS.size()) {
             var cx = dc.getWidth() / 2;
             var cy = dc.getHeight() / 2;
-            var keepTextRes = (backgroundColor == Graphics.COLOR_BLACK) ? Rez.Drawables.KeepTextWhite : Rez.Drawables.KeepTextBlack;
-            var keepText = Application.loadResource(keepTextRes) as Graphics.BitmapReference;
-            dc.drawBitmap(cx - 96, cy - 44, keepText);
+            if (_keepText != null) { dc.drawBitmap(cx - 96, cy - 44, _keepText); }
             dc.drawText(cx, cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else {
