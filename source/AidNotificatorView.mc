@@ -119,14 +119,14 @@ class AidNotificatorView extends WatchUi.DataField {
         if (!_isActive) {
             var cx = dc.getWidth() / 2;
             var cy = dc.getHeight() / 2;
-            dc.drawBitmap(cx - 80, cy - 154, _aidText);
-            dc.drawBitmap(cx - 100, cy - 100, _readyIcon);
+            if (_aidText != null) { dc.drawBitmap(cx - 80, cy - 154, _aidText); }
+            if (_readyIcon != null) { dc.drawBitmap(cx - 100, cy - 100, _readyIcon); }
             dc.drawText(cx, cy + 118, Graphics.FONT_TINY, "notificator", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else if (_nextAidIndex >= AID_STATIONS.size()) {
             var cx = dc.getWidth() / 2;
             var cy = dc.getHeight() / 2;
-            dc.drawBitmap(cx - 96, cy - 44, _keepText);
+            if (_keepText != null) { dc.drawBitmap(cx - 96, cy - 44, _keepText); }
             dc.drawText(cx, cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else {
