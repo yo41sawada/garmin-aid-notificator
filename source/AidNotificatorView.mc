@@ -25,8 +25,14 @@ class AidNotificatorView extends WatchUi.DataField {
             return;
         }
 
-        _isActive = true;
         var distanceKm = (info.elapsedDistance as Float) / 1000.0;
+
+        if (!_isActive) {
+            _isActive = true;
+            while (_nextAidIndex < AID_STATIONS.size() && distanceKm >= AID_STATIONS[_nextAidIndex]) {
+                _nextAidIndex++;
+            }
+        }
 
         if (_nextAidIndex >= AID_STATIONS.size()) {
             _remainingKm = 0.0;
