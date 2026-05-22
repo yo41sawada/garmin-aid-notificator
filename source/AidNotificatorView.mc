@@ -6,10 +6,15 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-class AidNotificatorView extends WatchUi.DataField {
+// 通知する距離リスト（km）
+// 本番用（monkey.jungle）: (:testMode) を除外
+(:productionMode)
+const AID_STATIONS as Array<Float> = [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0] as Array<Float>;
+// シミュレーター・実機検証用（monkey-debug.jungle）: (:productionMode) を除外
+(:testMode)
+const AID_STATIONS as Array<Float> = [0.3, 0.5, 0.9] as Array<Float>;
 
-    // 通知する距離リスト（km）
-    private const AID_STATIONS as Array<Float> = [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0] as Array<Float>;
+class AidNotificatorView extends WatchUi.DataField {
 
     private var _nextAidIndex as Number = 0;
     private var _remainingKm as Float = 0.0;
