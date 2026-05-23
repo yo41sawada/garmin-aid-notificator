@@ -158,13 +158,15 @@ class AidNotificatorView extends WatchUi.DataField {
             dc.drawText(_cx, _cy + 36, Graphics.FONT_MEDIUM, "Going!!!", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         } else {
-            var labelHeight = dc.getFontHeight(Graphics.FONT_TINY);
+            var nextIsHeight = dc.getFontHeight(Graphics.FONT_XTINY);
             var numberHeight = dc.getFontHeight(Graphics.FONT_NUMBER_HOT);
+            var itemHeight = dc.getFontHeight(Graphics.FONT_SMALL);
             var gap = 4;
-            var totalHeight = labelHeight + gap + numberHeight;
+            var totalHeight = nextIsHeight + gap + numberHeight + gap + itemHeight;
             var startY = (_cy * 2 - totalHeight) / 2;
-            dc.drawText(_cx, startY + labelHeight / 2, Graphics.FONT_TINY, "NEXT is", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-            dc.drawText(_cx, startY + labelHeight + gap + numberHeight / 2, Graphics.FONT_NUMBER_HOT, _remainingKm.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.drawText(_cx, startY + nextIsHeight / 2, Graphics.FONT_XTINY, "NEXT is", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.drawText(_cx, startY + nextIsHeight + gap + numberHeight / 2, Graphics.FONT_NUMBER_HOT, _remainingKm.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.drawText(_cx, startY + nextIsHeight + gap + numberHeight + gap + itemHeight / 2, Graphics.FONT_SMALL, _aidStations[_nextAidIndex].item, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             return;
         }
     }

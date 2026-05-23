@@ -14,12 +14,14 @@ class AidAlertView extends WatchUi.DataFieldAlert {
     public function onUpdate(dc as Graphics.Dc) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        dc.drawText(
-            dc.getWidth() / 2,
-            dc.getHeight() / 2,
-            Graphics.FONT_LARGE,
-            _item,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+
+        var cx = dc.getWidth() / 2;
+        var cy = dc.getHeight() / 2;
+        var takeHeight = dc.getFontHeight(Graphics.FONT_TINY);
+        var gap = 6;
+
+        // item を画面中央に配置し、Take をその上に置く
+        dc.drawText(cx, cy, Graphics.FONT_NUMBER_HOT, _item, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, cy - dc.getFontHeight(Graphics.FONT_NUMBER_HOT) / 2 - gap - takeHeight / 2, Graphics.FONT_TINY, "Take", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }
