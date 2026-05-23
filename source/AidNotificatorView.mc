@@ -26,14 +26,13 @@ class AidNotificatorView extends WatchUi.DataField {
 
     public function initialize() {
         DataField.initialize();
-        _aidStations = _buildAidStations();
-        _remainingKm = _aidStations[0].distanceKm;
+        loadSettings();
     }
 
     // 本番用（monkey.jungle）: (:testMode) を除外
     (:productionMode)
-    private function _buildAidStations() as Array<AidStation> {
-        return [
+    public function loadSettings() as Void {
+        _aidStations = [
             new AidStation(5.0,  "Gel"),
             new AidStation(10.0, "Gel"),
             new AidStation(15.0, "Gel"),
@@ -43,16 +42,18 @@ class AidNotificatorView extends WatchUi.DataField {
             new AidStation(35.0, "Gel"),
             new AidStation(40.0, "Gel"),
         ] as Array<AidStation>;
+        _remainingKm = _aidStations.size() > 0 ? _aidStations[0].distanceKm : 0.0;
     }
 
     // シミュレーター・実機検証用（monkey-debug.jungle）: (:productionMode) を除外
     (:testMode)
-    private function _buildAidStations() as Array<AidStation> {
-        return [
+    public function loadSettings() as Void {
+        _aidStations = [
             new AidStation(0.3, "Gel"),
             new AidStation(0.5, "Water"),
             new AidStation(0.9, "Gel"),
         ] as Array<AidStation>;
+        _remainingKm = _aidStations.size() > 0 ? _aidStations[0].distanceKm : 0.0;
     }
 
     public function onLayout(dc as Graphics.Dc) as Void {
