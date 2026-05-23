@@ -7,7 +7,9 @@ Garmin Connect IQ アプリ。ランニング中に補給タイミングを通�
 - 次の補給ポイントまでの残り距離をリアルタイム表示
 - 補給ポイントの通過済み・未通過をセグメントアーク（縁取り）で視覚的に表示
 - 補給ポイント通過時にトーン・バイブレーション・全画面アラートで通知
-- 補給ポイントの距離はソースコード内の `AID_STATIONS` に km リストで自由に指定
+- 補給ポイントの距離・品目はソースコード内の `_buildAidStations()` に `AidStation` のリストで自由に指定
+- 残り距離表示画面に次の補給ポイントの品目名を表示
+- 補給通知アラートに品目名と "Take" を表示
 - アクティビティ開始前は "AID Ready"、全ポイント通過後は "KEEP Going!!!" を表示
 - ブラック・ホワイト背景に対応（デバイス設定に追従）
 
@@ -29,7 +31,8 @@ Garmin Connect IQ アプリ。ランニング中に補給タイミングを通�
 source/
 ├── AidNotificatorApp.mc    # アプリエントリーポイント
 ├── AidNotificatorView.mc   # データフィールドの表示・ロジック
-└── AidAlertView.mc         # 補給通知の全画面アラート
+├── AidAlertView.mc         # 補給通知の全画面アラート
+└── AidStation.mc           # 補給ポイントのデータクラス（距離・品目）
 resources/
 ├── drawables/
 │   ├── icon_54x54_transparent.png    # ランチャーアイコン（54x54、透過PNG）
