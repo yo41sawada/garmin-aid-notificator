@@ -29,19 +29,54 @@ class AidNotificatorView extends WatchUi.DataField {
         loadSettings();
     }
 
-    // 本番用（monkey.jungle）: (:testMode) を除外
+    // 本番用（monkey.jungle）: (:testMode) を除外 - App Settings から読み込む
     (:productionMode)
     public function loadSettings() as Void {
-        _aidStations = [
-            new AidStation(5.0,  "Gel"),
-            new AidStation(10.0, "Gel"),
-            new AidStation(15.0, "Gel"),
-            new AidStation(20.0, "Gel"),
-            new AidStation(25.0, "Gel"),
-            new AidStation(30.0, "Gel"),
-            new AidStation(35.0, "Gel"),
-            new AidStation(40.0, "Gel"),
-        ] as Array<AidStation>;
+        _aidStations = [] as Array<AidStation>;
+        var keys = [
+            ["Station01Distance", "Station01Item"],
+            ["Station02Distance", "Station02Item"],
+            ["Station03Distance", "Station03Item"],
+            ["Station04Distance", "Station04Item"],
+            ["Station05Distance", "Station05Item"],
+            ["Station06Distance", "Station06Item"],
+            ["Station07Distance", "Station07Item"],
+            ["Station08Distance", "Station08Item"],
+            ["Station09Distance", "Station09Item"],
+            ["Station10Distance", "Station10Item"],
+            ["Station11Distance", "Station11Item"],
+            ["Station12Distance", "Station12Item"],
+            ["Station13Distance", "Station13Item"],
+            ["Station14Distance", "Station14Item"],
+            ["Station15Distance", "Station15Item"],
+            ["Station16Distance", "Station16Item"],
+            ["Station17Distance", "Station17Item"],
+            ["Station18Distance", "Station18Item"],
+            ["Station19Distance", "Station19Item"],
+            ["Station20Distance", "Station20Item"],
+            ["Station21Distance", "Station21Item"],
+            ["Station22Distance", "Station22Item"],
+            ["Station23Distance", "Station23Item"],
+            ["Station24Distance", "Station24Item"],
+            ["Station25Distance", "Station25Item"],
+            ["Station26Distance", "Station26Item"],
+            ["Station27Distance", "Station27Item"],
+            ["Station28Distance", "Station28Item"],
+            ["Station29Distance", "Station29Item"],
+            ["Station30Distance", "Station30Item"],
+        ] as Array<Array<String>>;
+
+        for (var i = 0; i < keys.size(); i++) {
+            var dist = Application.Properties.getValue(keys[i][0]) as Float;
+            var item = Application.Properties.getValue(keys[i][1]) as String;
+            if (dist != null && dist > 0.0) {
+                if (item == null || item.equals("")) {
+                    item = "Gel";
+                }
+                _aidStations.add(new AidStation(dist, item));
+            }
+        }
+
         _remainingKm = _aidStations.size() > 0 ? _aidStations[0].distanceKm : 0.0;
     }
 
