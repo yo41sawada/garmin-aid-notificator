@@ -7,7 +7,7 @@ Garmin Connect IQ アプリ。ランニング中に補給タイミングを通�
 - 次の補給ポイントまでの残り距離をリアルタイム表示
 - 補給ポイントの通過済み・未通過をセグメントアーク（縁取り）で視覚的に表示
 - 補給ポイント通過時にトーン・バイブレーション・全画面アラートで通知
-- 補給ポイントの距離・品目はソースコード内の `_buildAidStations()` に `AidStation` のリストで自由に指定
+- 補給ポイントの距離・品目は Garmin Connect アプリの App Settings から設定可能（最大 30 ポイント）
 - 残り距離表示画面に次の補給ポイントの品目名を表示
 - 補給通知アラートに品目名と "Take" を表示
 - アクティビティ開始前は "AID Ready"、全ポイント通過後は "KEEP Going!!!" を表示
@@ -43,12 +43,15 @@ resources/
 │   └── KEEP_192x60_transparent_black.png  # KEEP テキスト画像・黒文字（白背景用）
 ├── store/
 │   └── store_icon.png      # Connect IQ ストア申請用アイコン（512x512）
+├── properties.xml          # App Settings のデフォルト値
+├── settings.xml            # App Settings の UI 定義
 └── resources.xml           # 文字列・画像リソース
 credentials/                # 開発者キー（git 管理外）
 ├── developer_key.pem
 └── developer_key.der
 manifest.xml                # アプリ設定（種別・対応デバイス）
-monkey.jungle               # ビルド設定
+monkey.jungle               # 本番ビルド設定
+monkey-debug.jungle         # シミュレーター・実機検証用ビルド設定
 ```
 
 ## 開発環境
@@ -94,14 +97,14 @@ git config core.hooksPath .githooks
 
 ## ビルド
 
-**本番ビルド**（`AID_STATIONS` = 5km 間隔）
+**本番ビルド**（App Settings から補給ポイントを読み込む）
 
 ```bash
 mkdir -p output
 monkeyc -f monkey.jungle -o output/aid-notificator.prg -d fr165 -y credentials/developer_key.der
 ```
 
-**シミュレーター・実機検証用ビルド**（`AID_STATIONS` = 0.3 / 0.5 / 0.9 km）
+**シミュレーター・実機検証用ビルド**（補給ポイントを 0.3 / 0.5 / 0.9 km にハードコード）
 
 ```bash
 mkdir -p output
@@ -135,6 +138,10 @@ monkeydo output/aid-notificator.prg fr165
 **5. トーン・バイブレーションをテストする**
 
 **Settings → Tones / Vibrate** のチェック状態を切り替えることで、デバイス設定のオン/オフをシミュレートできます。
+
+**6. App Settings を変更する（本番ビルドのみ）**
+
+本番ビルド（`monkey.jungle`）を使用した場合のみ、**Settings → App Settings** から補給ポイントの距離・品目を変更できます。設定変更はアプリに即座に反映されます。
 
 ## 実機へのインストール
 
