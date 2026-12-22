@@ -11,6 +11,7 @@ class AidNotificatorView extends WatchUi.DataField {
     private var _aidStations as Array<AidStation> = [] as Array<AidStation>;
     private var _nextAidIndex as Number = 0;
     private var _remainingKm as Float = 0.0;
+    private var _currentKm as Float = 0.0;
     private var _isActive as Boolean = false;
 
     // 画像リソースのキャッシュ
@@ -73,11 +74,11 @@ class AidNotificatorView extends WatchUi.DataField {
                 if (item == null || item.equals("")) {
                     item = "Gel";
                 }
-                _aidStations.add(new AidStation(dist, item));
+                _insertByDistance(new AidStation(dist, item));
             }
         }
 
-        _remainingKm = _aidStations.size() > 0 ? _aidStations[0].distanceKm : 0.0;
+        _syncProgress();
     }
 
     // シミュレーター・実機検証用（monkey-debug.jungle）: (:productionMode) を除外
@@ -88,7 +89,35 @@ class AidNotificatorView extends WatchUi.DataField {
             new AidStation(0.5, "Water"),
             new AidStation(0.9, "Gel"),
         ] as Array<AidStation>;
-        _remainingKm = _aidStations.size() > 0 ? _aidStations[0].distanceKm : 0.0;
+        _syncProgress();
+    }
+
+    // 通知判定は先頭から順に進むため、入力順によらず距離の昇順を保つ
+    private function _insertByDistance(station as AidStation) as Void {
+        var i = _aidStations.size();
+        _aidStations.add(station);
+        while (i > 0 && _aidStations[i - 1].distanceKm > station.distanceKm) {
+            _aidStations[i] = _aidStations[i - 1];
+            i--;
+        }
+        _aidStations[i] = station;
+    }
+
+    // 途中起動時や走行中の設定変更時に、通過済みのポイントを通知しないよう現在の距離に合わせ直す
+    private function _syncProgress() as Void {
+        _nextAidIndex = 0;
+        while (_nextAidIndex < _aidStations.size() && _currentKm >= _aidStations[_nextAidIndex].distanceKm) {
+            _nextAidIndex++;
+        }
+        _updateRemaining();
+    }
+
+    private function _updateRemaining() as Void {
+        if (_nextAidIndex >= _aidStations.size()) {
+            _remainingKm = 0.0;
+            return;
+        }
+        _remainingKm = _aidStations[_nextAidIndex].distanceKm - _currentKm;
     }
 
     public function onLayout(dc as Graphics.Dc) as Void {
@@ -115,30 +144,19 @@ class AidNotificatorView extends WatchUi.DataField {
             return;
         }
 
-        var distanceKm = (info.elapsedDistance as Float) / 1000.0;
+        _currentKm = (info.elapsedDistance as Float) / 1000.0;
 
         if (!_isActive) {
             _isActive = true;
-            while (_nextAidIndex < _aidStations.size() && distanceKm >= _aidStations[_nextAidIndex].distanceKm) {
-                _nextAidIndex++;
-            }
+            _syncProgress();
         }
 
-        if (_nextAidIndex >= _aidStations.size()) {
-            _remainingKm = 0.0;
-            return;
-        }
-
-        if (distanceKm >= _aidStations[_nextAidIndex].distanceKm) {
+        if (_nextAidIndex < _aidStations.size() && _currentKm >= _aidStations[_nextAidIndex].distanceKm) {
             _notify(_aidStations[_nextAidIndex].item);
             _nextAidIndex++;
         }
 
-        if (_nextAidIndex < _aidStations.size()) {
-            _remainingKm = _aidStations[_nextAidIndex].distanceKm - distanceKm;
-        } else {
-            _remainingKm = 0.0;
-        }
+        _updateRemaining();
     }
 
     private function _notify(item as String) as Void {
