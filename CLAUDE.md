@@ -8,6 +8,14 @@ Garmin Forerunner 165 向けの Connect IQ DataField アプリ。ランニング
 - **対応デバイス**: Forerunner 165
 - **開発言語**: Monkey C（Connect IQ SDK 9.1.0）
 
+## Factory 運用
+
+このリポジトリは Software Factory として運用する。作業の前に `docs/factory.md` を読み、次を守ること。
+
+- 作業は Issue（受け入れ条件つき）から始め、ブランチ → PR で納品する。`main` へのマージ・force push・リリースは行わない
+- PR はテンプレートを埋め、変更区分のラベルと `built-by:claude` を付ける
+- One-way door（戻せない・PR で表現できない変更）は実行せず、Issue に手順を書いて人間に渡す
+
 ## 開発上の注意
 
 - ソースコードを変更する PR では、**必ず** `README.md` を含む関連ドキュメントおよび PR のタイトル・概要（description）への影響を確認すること。コミットを重ねた場合も PR のタイトル・概要が最終的な変更内容と一致しているか都度確認する。更新が必要な場合は同じ PR に含める。「変更なし」と判断した場合もその理由を意識すること。

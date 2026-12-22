@@ -1,0 +1,14 @@
+# Factory で使うラベルの定義（docs/factory.md の「変更区分」「権限の分離」と対応）
+# 現時点では GitHub 上に手動で作成する。将来ワークフローで同期する
+- name: "factory:low"
+  color: "0e8a16"
+  description: "ドキュメント・CI・テストのみの変更"
+- name: "factory:mid"
+  color: "fbca04"
+  description: "アプリの挙動が変わる変更（実機確認が必要）"
+- name: "factory:one-way-door"
+  color: "b60205"
+  description: "戻せない・PR で表現できない変更（人間が実行）"
+- name: "built-by:claude"
+  color: "5319e7"
+  description: "エージェントが作成した PR"
