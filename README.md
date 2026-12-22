@@ -49,7 +49,13 @@ credentials/                # 開発者キー（git 管理外）
 └── developer_key.der
 manifest.xml                # アプリ設定（種別・対応デバイス）
 monkey.jungle               # ビルド設定
+docs/
+└── factory.md              # Factory 運用ルール（開発プロセス）
 ```
+
+## 開発プロセス
+
+AI エージェントが実装し、人間が「何を作るか」「これでいいか」「出すか」を判断する Software Factory として運用しています。Issue → PR → CI → 人間がマージ、の流れと変更区分（Low / Mid / One-way door）は [`docs/factory.md`](docs/factory.md) を参照してください。
 
 ## 開発環境
 
