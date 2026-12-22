@@ -67,10 +67,10 @@ Connect IQ SDK はリポジトリに同梱せず（SDK の再配布は Connect I
 | Secrets | `GARMIN_PASSWORD` | 同アカウントのパスワード |
 | Variables | `GARMIN_AGREEMENT_HASH` | 人間が内容を確認した SDK ライセンス契約のハッシュ |
 
-`GARMIN_AGREEMENT_HASH` は、手元で CLI を導入（例: `brew install lindell/connect-iq-sdk-manager-cli/connect-iq-sdk-manager`）して次を実行し、表示されるリンクから契約内容を確認したうえで `Current Hash` の値を登録する。Garmin が契約を改定するとハッシュが変わって CI が失敗するので、改定内容を確認してから値を更新する。
+`GARMIN_AGREEMENT_HASH` は、手元で CLI を導入（Homebrew の場合: `brew install --cask lindell/connect-iq-sdk-manager-cli/connect-iq-sdk-manager-cli`。CI と同じ v0.8.4 が入る）して次を実行し、表示されるリンクから契約内容を確認したうえで `Current Hash` の値を登録する。Garmin が契約を改定するとハッシュが変わって CI が失敗するので、改定内容を確認してから値を更新する。
 
 ```bash
-connect-iq-sdk-manager agreement view
+connect-iq-sdk-manager-cli agreement view
 ```
 
 フォークからの PR では Secrets が渡らないため、CI は失敗する。
