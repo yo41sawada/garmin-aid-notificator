@@ -1,0 +1,182 @@
+<settings>
+    <setting propertyKey="@Properties.Station01Distance" title="補給01（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station01Item" title="補給01（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station02Distance" title="補給02（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station02Item" title="補給02（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station03Distance" title="補給03（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station03Item" title="補給03（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station04Distance" title="補給04（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station04Item" title="補給04（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station05Distance" title="補給05（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station05Item" title="補給05（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station06Distance" title="補給06（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station06Item" title="補給06（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station07Distance" title="補給07（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station07Item" title="補給07（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station08Distance" title="補給08（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station08Item" title="補給08（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station09Distance" title="補給09（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station09Item" title="補給09（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station10Distance" title="補給10（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station10Item" title="補給10（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station11Distance" title="補給11（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station11Item" title="補給11（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station12Distance" title="補給12（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station12Item" title="補給12（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station13Distance" title="補給13（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station13Item" title="補給13（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station14Distance" title="補給14（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station14Item" title="補給14（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station15Distance" title="補給15（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station15Item" title="補給15（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station16Distance" title="補給16（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station16Item" title="補給16（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station17Distance" title="補給17（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station17Item" title="補給17（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station18Distance" title="補給18（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station18Item" title="補給18（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station19Distance" title="補給19（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station19Item" title="補給19（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station20Distance" title="補給20（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station20Item" title="補給20（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station21Distance" title="補給21（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station21Item" title="補給21（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station22Distance" title="補給22（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station22Item" title="補給22（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station23Distance" title="補給23（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station23Item" title="補給23（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station24Distance" title="補給24（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station24Item" title="補給24（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station25Distance" title="補給25（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station25Item" title="補給25（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station26Distance" title="補給26（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station26Item" title="補給26（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station27Distance" title="補給27（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station27Item" title="補給27（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station28Distance" title="補給28（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station28Item" title="補給28（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station29Distance" title="補給29（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station29Item" title="補給29（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+    <setting propertyKey="@Properties.Station30Distance" title="補給30（距離 km）">
+        <settingConfig type="numeric" min="0.0" max="999.9"/>
+    </setting>
+    <setting propertyKey="@Properties.Station30Item" title="補給30（品目）">
+        <settingConfig type="alphaNumeric" maxLength="30"/>
+    </setting>
+</settings>
