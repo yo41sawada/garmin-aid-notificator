@@ -30,13 +30,54 @@ jobs:
           distribution: temurin
           java-version: '26'
 
-      - name: Add SDK to PATH
-        run: echo "$GITHUB_WORKSPACE/ci/sdk" >> $GITHUB_PATH
-
-      - name: Set up device definitions
+      # SDK はリポジトリに同梱せず、実行時に Garmin から取得する（SDK の再配布は規約で禁止されているため）
+      - name: Check Garmin credentials
+        env:
+          GARMIN_USERNAME: ${{ secrets.GARMIN_USERNAME }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          GARMIN_AGREEMENT_HASH: ${{ vars.GARMIN_AGREEMENT_HASH }}
         run: |
-          mkdir -p "$HOME/.Garmin/ConnectIQ/Devices"
-          cp -r ci/devices/fr165 "$HOME/.Garmin/ConnectIQ/Devices/"
+          # フォークからの PR では Secrets が渡らないため、原因が分かる形で止める
+          if [ -z "$GARMIN_USERNAME" ] || [ -z "$GARMIN_PASSWORD" ]; then
+            echo "::error::Secrets GARMIN_USERNAME / GARMIN_PASSWORD が未設定です（フォークからの PR では利用できません）。README の「CI の前提」を参照してください。"
+            exit 1
+          fi
+          if [ -z "$GARMIN_AGREEMENT_HASH" ]; then
+            echo "::error::Variables GARMIN_AGREEMENT_HASH が未設定です。README の「CI の前提」を参照してください。"
+            exit 1
+          fi
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
+
+      - name: Install Connect IQ SDK Manager CLI
+        # go install はモジュールのチェックサムを sum.golang.org で検証するため、
+        # インストールスクリプトをパイプで実行するより改ざんに強い。バージョンは固定する
+        run: |
+          go install github.com/lindell/connect-iq-sdk-manager-cli@v0.8.4
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Accept SDK agreement
+        # 人間が内容を確認した版のハッシュでのみ同意する。規約が改定されるとここで失敗し、再確認を求める
+        env:
+          GARMIN_AGREEMENT_HASH: ${{ vars.GARMIN_AGREEMENT_HASH }}
+        run: connect-iq-sdk-manager-cli agreement accept --agreement-hash="$GARMIN_AGREEMENT_HASH"
+
+      - name: Log in to Garmin
+        env:
+          GARMIN_USERNAME: ${{ secrets.GARMIN_USERNAME }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+        run: connect-iq-sdk-manager-cli login
+
+      - name: Download SDK and device definitions
+        run: |
+          # CLAUDE.md・README.md と同じ版に固定する（範囲指定にすると知らないうちに版が変わるため）
+          connect-iq-sdk-manager-cli sdk set 9.1.0
+          echo "$(connect-iq-sdk-manager-cli sdk current-path --bin)" >> $GITHUB_PATH
+          connect-iq-sdk-manager-cli device download --manifest=manifest.xml
 
       - name: Generate developer key
         run: |
