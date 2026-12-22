@@ -1,0 +1,39 @@
+name: Factory タスク
+description: エージェントに渡す作業（Intent）を起票する
+labels: []
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的
+      description: なぜこの変更が必要か。ユーザー（ランナー）にとっての価値を書く
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: 「これでいい」と判断できる条件を箇条書きで書く。エージェントはこれを満たすまで作業する
+      placeholder: |
+        - [ ] 〜のとき、〜と表示される
+        - [ ] CI が成功する
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 変更区分（仮）
+      description: 判断基準は docs/factory.md を参照。PR で確定する
+      options:
+        - Low（ドキュメント・CI・テストのみ）
+        - Mid（アプリの挙動が変わる）
+        - One-way door（戻せない・PR で表現できない）
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 制約・やらないこと
+      description: 触ってはいけない範囲、今回は対象外にすることなど
+    validations:
+      required: false
