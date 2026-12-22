@@ -57,6 +57,24 @@ docs/
 
 AI エージェントが実装し、人間が「何を作るか」「これでいいか」「出すか」を判断する Software Factory として運用しています。Issue → PR → CI → 人間がマージ、の流れと変更区分（Low / Mid / One-way door）は [`docs/factory.md`](docs/factory.md) を参照してください。
 
+## CI の前提
+
+Connect IQ SDK はリポジトリに同梱せず（SDK の再配布は Connect IQ Developer Agreement で禁止されているため）、CI の実行時に [connect-iq-sdk-manager-cli](https://github.com/lindell/connect-iq-sdk-manager-cli)（v0.8.4 に固定）で Garmin から取得する。リポジトリの Settings に次を登録しておく。
+
+| 種類 | 名前 | 内容 |
+|------|------|------|
+| Secrets | `GARMIN_USERNAME` | **CI 専用**の Garmin アカウントのユーザー名（ストア公開に使うアカウントとは分ける） |
+| Secrets | `GARMIN_PASSWORD` | 同アカウントのパスワード |
+| Variables | `GARMIN_AGREEMENT_HASH` | 人間が内容を確認した SDK ライセンス契約のハッシュ |
+
+`GARMIN_AGREEMENT_HASH` は、手元で CLI を導入（例: `brew install lindell/connect-iq-sdk-manager-cli/connect-iq-sdk-manager`）して次を実行し、表示されるリンクから契約内容を確認したうえで `Current Hash` の値を登録する。Garmin が契約を改定するとハッシュが変わって CI が失敗するので、改定内容を確認してから値を更新する。
+
+```bash
+connect-iq-sdk-manager agreement view
+```
+
+フォークからの PR では Secrets が渡らないため、CI は失敗する。
+
 ## 開発環境
 
 | ツール | バージョン | 用途 |
